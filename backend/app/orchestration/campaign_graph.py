@@ -25,7 +25,7 @@ Conditional routing guarantees:
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
+import gc
 from typing import Any, Dict, List, Optional, TypedDict
 
 import pandas as pd
@@ -104,15 +104,13 @@ class CampaignOrchestrator:
         brief = state["campaign_brief"]
         keywords = goal.get("keywords", [])
 
-        # Execute all three specialist agents concurrently
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            f_trend = pool.submit(run_trend_scout, self.posts_df, keywords)
-            f_intel = pool.submit(run_influencer_intel, self.posts_df, self.creators_df, brief)
-            f_audit = pool.submit(run_campaign_auditor, self.posts_df, self.creators_df, brief, keywords)
-
-            trends = f_trend.result()
-            intel_map = f_intel.result()
-            audit_map = f_audit.result()
+        # Execute specialist agents sequentially with GC to avoid peak RAM OOM on 512MB hosts
+        trends = run_trend_scout(self.posts_df, keywords)
+        gc.collect()
+        intel_map = run_influencer_intel(self.posts_df, self.creators_df, brief)
+        gc.collect()
+        audit_map = run_campaign_auditor(self.posts_df, self.creators_df, brief, keywords)
+        gc.collect()
 
         trace.append(
             f"parallel_specialist_agents (TrendScout={len(trends)} topics, "
