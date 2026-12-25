@@ -1,0 +1,40 @@
+{
+  "dataset": "YouNiverse (EPFL DLAB, ICWSM 2021, Zenodo DOI: 10.5281/zenodo.4650046)",
+  "license": "Open Academic Research Dataset (Zenodo Open Access)",
+  "planning_cutoff_date": "2019-04-01",
+  "date_range_start": "2017-01-01",
+  "date_range_end": "2019-10-03",
+  "observation_window_start": "2019-10-30",
+  "observation_window_end": "2019-11-23",
+  "min_days_observed": 28,
+  "num_creators": 131,
+  "num_posts": 30415,
+  "train_posts": 25200,
+  "test_posts": 5215,
+  "test_creators": 115,
+  "categories": {
+    "Gaming": 30,
+    "Music": 19,
+    "Howto & Style": 18,
+    "People & Blogs": 15,
+    "Entertainment": 12,
+    "Comedy": 6,
+    "Autos & Vehicles": 5,
+    "Sports": 5,
+    "Science & Technology": 4,
+    "Travel & Events": 4,
+    "News & Politics": 3,
+    "Pets & Animals": 3,
+    "Education": 3,
+    "Nonprofits & Activism": 2,
+    "Film and Animation": 2
+  },
+  "likes_non_null_rate": 0.976,
+  "comments_available": false,
+  "comments_note": "yt_metadata_en.jsonl.gz does not include comment counts (stored separately in 754 MB num_comments.tsv.gz); comments are kept null rather than fabricated.",
+  "subscribers_leakage_note": "subscribers_cc was crawled 2019-10-27 (post-cutoff) and is strictly EXCLUDED from ML predictive features.",
+  "simulated_fields": [
+    "simulated_cost_inr"
+  ],
+  "collected_at": "2026-12-24T17:39:16.322499+00:00"
+}

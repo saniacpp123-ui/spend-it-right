@@ -1,0 +1,15 @@
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+backend/data/raw/*.gz
+backend/data/spend_it_right.db
+backend/catboost_info/
+.DS_Store
+
+.venv/
+backend/.venv/

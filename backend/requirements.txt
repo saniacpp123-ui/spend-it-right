@@ -1,0 +1,17 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.9.0
+python-dotenv>=1.0.1
+sqlalchemy>=2.0.35
+psycopg2-binary>=2.9.9
+pandas>=2.2.0
+numpy>=1.26.4
+pyarrow>=17.0.0
+scikit-learn>=1.5.2
+lightgbm>=4.5.0
+catboost>=1.2.7
+statsmodels>=0.14.3
+ortools>=9.10.4067
+langgraph>=0.2.35
+httpx>=0.27.2
+joblib>=1.4.2

@@ -1,0 +1,239 @@
+{
+  "metadata": {
+    "model_version": "influencer-intel-v1.0.0",
+    "selected_model": "lightgbm",
+    "secondary_model": "lightgbm_likes",
+    "trained_at": "2026-12-24T17:35:59.112942+00:00",
+    "dataset_version": "YouNiverse-EN-2017-2019-v1",
+    "train_split": "< 2019-04-01",
+    "calibration_split": "2019-01-01 to 2019-04-01",
+    "test_split": ">= 2019-04-01",
+    "num_train_rows": 25069,
+    "num_test_rows": 5215,
+    "num_features": 42,
+    "feature_groups": {
+      "group_a_basic": [
+        "category_code",
+        "log_duration",
+        "title_len",
+        "desc_len",
+        "tag_count",
+        "title_word_count",
+        "has_question",
+        "has_number",
+        "pub_weekday",
+        "pub_month",
+        "creator_post_index"
+      ],
+      "group_b_historical_temporal": [
+        "hist_mean_log_views",
+        "hist_median_log_views",
+        "recent_5_mean_log_views",
+        "recent_10_mean_log_views",
+        "recent_5_median_log_views",
+        "hist_std_log_views",
+        "hist_ema_log_views",
+        "hist_mean_log_likes",
+        "hist_engagement_rate",
+        "recent_5_engagement_rate",
+        "momentum_5_vs_hist",
+        "trend_5_vs_10",
+        "days_since_last_post",
+        "posting_freq_30d",
+        "cat_past_mean_log_views"
+      ],
+      "group_c_content_svd": [
+        "content_svd_0",
+        "content_svd_1",
+        "content_svd_2",
+        "content_svd_3",
+        "content_svd_4",
+        "content_svd_5",
+        "content_svd_6",
+        "content_svd_7",
+        "content_svd_8",
+        "content_svd_9",
+        "content_svd_10",
+        "content_svd_11",
+        "content_svd_12",
+        "content_svd_13",
+        "content_svd_14",
+        "content_svd_15"
+      ]
+    },
+    "leakage_audit": {
+      "subscribers_excluded": true,
+      "causal_shift_verified": true,
+      "tfidf_fit_on_train_only": true
+    }
+  },
+  "baselines": {
+    "recent_5_creator_avg": {
+      "log_mae": 1.0262,
+      "log_rmse": 1.4379,
+      "log_r2": 0.6476,
+      "mae_views": 110872.3,
+      "rmse_views": 609844.9,
+      "r2_views": -0.0232,
+      "smape_views_pct": 79.12
+    },
+    "recent_10_creator_median": {
+      "log_mae": 0.8336,
+      "log_rmse": 1.1937,
+      "log_r2": 0.7571,
+      "mae_views": 77866.3,
+      "rmse_views": 569252.0,
+      "r2_views": 0.1085,
+      "smape_views_pct": 67.85
+    },
+    "category_level_baseline": {
+      "log_mae": 1.8652,
+      "log_rmse": 2.3378,
+      "log_r2": 0.0683,
+      "mae_views": 104395.0,
+      "rmse_views": 610467.8,
+      "r2_views": -0.0253,
+      "smape_views_pct": 120.3
+    },
+    "llm_prompt_baseline_proxy": {
+      "log_mae": 0.9896,
+      "log_rmse": 1.29,
+      "log_r2": 0.7163,
+      "mae_views": 87123.4,
+      "rmse_views": 589624.2,
+      "r2_views": 0.0435,
+      "smape_views_pct": 80.89
+    }
+  },
+  "models": {
+    "random_forest": {
+      "log_mae": 0.8145,
+      "log_rmse": 1.1212,
+      "log_r2": 0.7857,
+      "mae_views": 77275.3,
+      "rmse_views": 568966.9,
+      "r2_views": 0.1094,
+      "smape_views_pct": 68.23
+    },
+    "hist_gradient_boosting": {
+      "log_mae": 0.8096,
+      "log_rmse": 1.1152,
+      "log_r2": 0.788,
+      "mae_views": 76585.0,
+      "rmse_views": 567009.8,
+      "r2_views": 0.1155,
+      "smape_views_pct": 67.87
+    },
+    "lightgbm": {
+      "log_mae": 0.8079,
+      "log_rmse": 1.1134,
+      "log_r2": 0.7887,
+      "mae_views": 76863.8,
+      "rmse_views": 567328.1,
+      "r2_views": 0.1145,
+      "smape_views_pct": 67.74
+    },
+    "catboost": {
+      "log_mae": 0.8137,
+      "log_rmse": 1.1149,
+      "log_r2": 0.7881,
+      "mae_views": 77095.2,
+      "rmse_views": 566980.4,
+      "r2_views": 0.1156,
+      "smape_views_pct": 68.31
+    }
+  },
+  "selected_model": "lightgbm",
+  "ablation_study": {
+    "model_a_basic_creator_category": {
+      "log_mae": 1.3048,
+      "log_rmse": 1.7205,
+      "log_r2": 0.4954,
+      "mae_views": 99064.3,
+      "rmse_views": 606527.4,
+      "r2_views": -0.0121,
+      "smape_views_pct": 95.57
+    },
+    "model_b_historical_and_temporal": {
+      "log_mae": 0.8079,
+      "log_rmse": 1.1147,
+      "log_r2": 0.7882,
+      "mae_views": 76918.2,
+      "rmse_views": 567657.1,
+      "r2_views": 0.1135,
+      "smape_views_pct": 67.72
+    },
+    "model_c_hist_temporal_content": {
+      "log_mae": 0.8079,
+      "log_rmse": 1.1134,
+      "log_r2": 0.7887,
+      "mae_views": 76863.8,
+      "rmse_views": 567328.1,
+      "r2_views": 0.1145,
+      "smape_views_pct": 67.74
+    }
+  },
+  "uncertainty": {
+    "target_coverage": 0.8,
+    "calibration_samples": 3053,
+    "conformal_q_hat_log": 0.0418,
+    "raw_quantile_coverage": 0.7973,
+    "conformal_calibrated_coverage": 0.8138,
+    "pinball_loss_q10": 0.1664,
+    "pinball_loss_q90": 0.2265,
+    "median_interval_width_ratio": 13.54
+  },
+  "likes_target_metrics": {
+    "log_mae": 0.692,
+    "log_rmse": 0.9829,
+    "log_r2": 0.8234,
+    "mae_views": 1861.0,
+    "rmse_views": 9910.6,
+    "r2_views": 0.5469,
+    "smape_views_pct": 61.14
+  },
+  "campaign_plan_backtest": {
+    "budget_inr": 1000000,
+    "test_window": ">= 2019-04-01",
+    "active_test_creators": 115,
+    "pricing_note": "Creator prices are SIMULATED (deterministic CPV + subscriber tier formula) and held identical across all compared strategies.",
+    "spend_it_right_reach_plan": {
+      "num_creators": 4,
+      "total_posts": 4,
+      "total_spent_inr": 1000000,
+      "realized_views_median_basis": 2502360.5,
+      "realized_views_mean_basis": 3853887.2,
+      "realized_likes_median_basis": 112039.0,
+      "cost_per_1k_realized_views_inr": 399.62,
+      "avg_brand_relevance": 0.581,
+      "risky_creators_selected": 0
+    },
+    "spend_it_right_balanced_plan": {
+      "num_creators": 4,
+      "total_posts": 4,
+      "total_spent_inr": 1000000,
+      "realized_views_median_basis": 2502360.5,
+      "realized_views_mean_basis": 3853887.2,
+      "realized_likes_median_basis": 112039.0,
+      "cost_per_1k_realized_views_inr": 399.62,
+      "avg_brand_relevance": 0.581,
+      "risky_creators_selected": 0
+    },
+    "most_followed_baseline": {
+      "num_creators": 3,
+      "total_posts": 3,
+      "total_spent_inr": 1000000,
+      "realized_views_median_basis": 2303239.5,
+      "realized_views_mean_basis": 3162461.4,
+      "realized_likes_median_basis": 129759.5,
+      "cost_per_1k_realized_views_inr": 434.17,
+      "avg_brand_relevance": 0.239,
+      "risky_creators_selected": 0
+    },
+    "lift_vs_most_followed": {
+      "reach_plan_views_lift_pct": 8.6,
+      "balanced_plan_views_lift_pct": 8.6,
+      "balanced_plan_likes_lift_pct": -13.7
+    }
+  }
+}

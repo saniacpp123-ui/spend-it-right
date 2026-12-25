@@ -1,0 +1,68 @@
+{
+  "model_version": "influencer-intel-v1.0.0",
+  "selected_model": "lightgbm",
+  "secondary_model": "lightgbm_likes",
+  "trained_at": "2026-12-24T17:35:59.112942+00:00",
+  "dataset_version": "YouNiverse-EN-2017-2019-v1",
+  "train_split": "< 2019-04-01",
+  "calibration_split": "2019-01-01 to 2019-04-01",
+  "test_split": ">= 2019-04-01",
+  "num_train_rows": 25069,
+  "num_test_rows": 5215,
+  "num_features": 42,
+  "feature_groups": {
+    "group_a_basic": [
+      "category_code",
+      "log_duration",
+      "title_len",
+      "desc_len",
+      "tag_count",
+      "title_word_count",
+      "has_question",
+      "has_number",
+      "pub_weekday",
+      "pub_month",
+      "creator_post_index"
+    ],
+    "group_b_historical_temporal": [
+      "hist_mean_log_views",
+      "hist_median_log_views",
+      "recent_5_mean_log_views",
+      "recent_10_mean_log_views",
+      "recent_5_median_log_views",
+      "hist_std_log_views",
+      "hist_ema_log_views",
+      "hist_mean_log_likes",
+      "hist_engagement_rate",
+      "recent_5_engagement_rate",
+      "momentum_5_vs_hist",
+      "trend_5_vs_10",
+      "days_since_last_post",
+      "posting_freq_30d",
+      "cat_past_mean_log_views"
+    ],
+    "group_c_content_svd": [
+      "content_svd_0",
+      "content_svd_1",
+      "content_svd_2",
+      "content_svd_3",
+      "content_svd_4",
+      "content_svd_5",
+      "content_svd_6",
+      "content_svd_7",
+      "content_svd_8",
+      "content_svd_9",
+      "content_svd_10",
+      "content_svd_11",
+      "content_svd_12",
+      "content_svd_13",
+      "content_svd_14",
+      "content_svd_15"
+    ]
+  },
+  "leakage_audit": {
+    "subscribers_excluded": true,
+    "causal_shift_verified": true,
+    "tfidf_fit_on_train_only": true
+  }
+}
